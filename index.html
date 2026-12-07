@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaryaSoochi: your pocket personal assistant</title>
+<meta name="description" content="KaryaSoochi is a free task and reminder app for India. Speak in your own language, get reminders, plan your day with AI, and see how productive you are.">
+<link rel="icon" href="images/logo.jpg">
+<style>
+  :root {
+    --bg: #fff8f0;
+    --card: #ffffff;
+    --text: #2b2233;
+    --muted: #6b5f73;
+    --accent: #c2185b;
+    --accent2: #6a1b9a;
+    --line: #f0dccb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10182b;
+      --card: #18223a;
+      --text: #f1ece4;
+      --muted: #b9b0c4;
+      --accent: #ffb74d;
+      --accent2: #4dd0c4;
+      --line: #2a3654;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px;
+    padding: 10px 12px;
+    background: rgba(123, 31, 162, 0.96);
+  }
+  nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  nav a:hover { text-decoration: underline; }
+  header {
+    background: linear-gradient(120deg, #7b1fa2, #d81b60 55%, #ff8f00);
+    color: #fff;
+    padding: 44px 16px 40px;
+    text-align: center;
+  }
+  header img {
+    width: 112px; height: 112px; border-radius: 28px;
+    border: 4px solid rgba(255,255,255,0.85);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    object-fit: cover;
+  }
+  header h1 { margin: 14px 0 4px; font-size: 2.3rem; letter-spacing: 0.5px; }
+  header .tag { margin: 0 0 6px; font-size: 1.2rem; opacity: 0.95; }
+  header .sub { margin: 0 auto; max-width: 560px; opacity: 0.9; }
+  .badges { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .badge {
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 999px; padding: 5px 14px; font-size: 0.92rem;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 28px 16px 48px; }
+  h2 { margin: 34px 0 14px; font-size: 1.55rem; color: var(--accent); text-align: center; }
+  h3 { margin: 0 0 6px; font-size: 1.08rem; color: var(--accent2); }
+  p, li { margin: 6px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .card .icon { font-size: 1.8rem; line-height: 1; margin-bottom: 6px; }
+  .card:nth-child(4n+1) { border-top: 5px solid #d81b60; }
+  .card:nth-child(4n+2) { border-top: 5px solid #ff8f00; }
+  .card:nth-child(4n+3) { border-top: 5px solid #00897b; }
+  .card:nth-child(4n+4) { border-top: 5px solid #7b1fa2; }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 46px; margin: 12px 0;
+  }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, #d81b60, #ff8f00);
+    color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .howto { margin-bottom: 14px; }
+  .say {
+    display: inline-block; margin: 3px 4px 3px 0; padding: 2px 10px;
+    border-radius: 999px; background: rgba(216, 27, 96, 0.1); color: var(--accent);
+    font-size: 0.95rem;
+  }
+  .langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .lang {
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px;
+  }
+  .lang small { color: var(--muted); }
+  .center { text-align: center; }
+  .muted { color: var(--muted); font-size: 0.95rem; }
+  a { color: var(--accent); }
+  .button {
+    display: inline-block; margin-top: 8px; padding: 10px 22px; border-radius: 999px;
+    background: linear-gradient(120deg, #7b1fa2, #d81b60); color: #fff; text-decoration: none; font-weight: 600;
+  }
+  footer { text-align: center; padding: 22px 16px 34px; color: var(--muted); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#features">Features</a>
+  <a href="#how">How to use</a>
+  <a href="#languages">Languages</a>
+  <a href="#privacy">Privacy</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header>
+  <img src="images/logo.jpg" alt="KaryaSoochi logo">
+  <h1>KaryaSoochi</h1>
+  <p class="tag">Your pocket personal assistant</p>
+  <p class="sub">A colourful task and reminder app made in India. Just speak, in your own language, and KaryaSoochi adds, changes and ticks off your tasks for you.</p>
+  <div class="badges">
+    <span class="badge">🆓 Free</span>
+    <span class="badge">🗣️ 12 languages</span>
+    <span class="badge">📱 Android: coming soon</span>
+    <span class="badge">💻 Windows: coming soon</span>
+  </div>
+</header>
+
+<main>
+
+<h2 id="features">What KaryaSoochi can do</h2>
+<div class="grid">
+  <div class="card">
+    <div class="icon">🎙️</div>
+    <h3>Voice commands</h3>
+    <p>Tap the mic and speak. Add, change, tick off or delete tasks, set reminders, or ask "what did I do yesterday?". KaryaSoochi answers you out loud.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🌏</div>
+    <h3>Your language</h3>
+    <p>Use the app in English and 11 Indian languages, and speak even in a mix of languages. When you switch language, your tasks' names switch too.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🫧</div>
+    <h3>Floating bubble</h3>
+    <p>A small mic bubble stays on your screen over other apps, so one tap takes you straight to speaking a task.</p>
+  </div>
+  <div class="card">
+    <div class="icon">⏰</div>
+    <h3>Reminders and deadlines</h3>
+    <p>Get a reminder at the right time and set deadlines like "finish by 1 PM". Say "8:30" and the app picks the next 8:30 that's coming up.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🔗</div>
+    <h3>Do A before B</h3>
+    <p>Tell the app one task must come after another. It keeps them in order and reminds you to finish the first one.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🏷️</div>
+    <h3>Urgent, Necessary, Important</h3>
+    <p>Label your tasks so you always know what matters most.</p>
+  </div>
+  <div class="card">
+    <div class="icon">✨</div>
+    <h3>Plan with AI</h3>
+    <p>Describe a goal, like "plan a trip to Rishikesh from Monday to Friday", and get a day-by-day plan you can add to your tasks.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🧭</div>
+    <h3>Help me prioritise</h3>
+    <p>Describe your situation, and the AI suggests which tasks to do first.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🔔</div>
+    <h3>Progress updates</h3>
+    <p>A pop-up every hour (you can change this) shows how many tasks are done and how many are left.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🌙</div>
+    <h3>End-of-day review</h3>
+    <p>At night, see how your day went. Move unfinished tasks to tomorrow, leave them, or delete them.</p>
+  </div>
+  <div class="card">
+    <div class="icon">📊</div>
+    <h3>Statistics</h3>
+    <p>Weekly, monthly and yearly charts of what you finished, to see your progress and celebrate it.</p>
+  </div>
+  <div class="card">
+    <div class="icon">📜</div>
+    <h3>History</h3>
+    <p>Look back at what you did on any day.</p>
+  </div>
+  <div class="card">
+    <div class="icon">☁️</div>
+    <h3>Sync your devices</h3>
+    <p>Make a free account to keep your tasks the same on your phone and computer. Without an account, everything stays on your device.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🎨</div>
+    <h3>Festive themes</h3>
+    <p>Choose Light, Dark, Pastel or Auto, all in bright Indian colours.</p>
+  </div>
+</div>
+
+<h2 id="how">How to use KaryaSoochi</h2>
+
+<div class="card howto">
+  <h3>Add your first task</h3>
+  <ol class="steps">
+    <li>Tap <b>Add task</b> at the bottom of the screen.</li>
+    <li>Type the task's name. If you like, choose a day, a reminder time, a deadline, a label (Urgent, Necessary or Important) and a task it must come after (<b>Do after</b>).</li>
+    <li>Save it. When it's done, tap the box next to it to tick it off. To change or delete it, use the pencil or bin buttons.</li>
+  </ol>
+</div>
+
+<div class="card howto">
+  <h3>Use your voice</h3>
+  <ol class="steps">
+    <li>Tap the colourful <b>mic button</b> at the bottom of the screen. The first time, the app explains what it sends to the AI and asks for your OK.</li>
+    <li>Speak for up to 15 seconds, in any of the app's languages.</li>
+    <li>KaryaSoochi does what you asked and tells you out loud. Changed your mind? Tap <b>Undo</b>.</li>
+  </ol>
+  <p class="muted">Things you can say:</p>
+  <p>
+    <span class="say">"Remind me to call Maa at 7 PM"</span>
+    <span class="say">"Add buy milk for tomorrow"</span>
+    <span class="say">"I finished my homework"</span>
+    <span class="say">"Move the meeting to Friday"</span>
+    <span class="say">"Delete the gym task"</span>
+    <span class="say">"What did I do last Wednesday?"</span>
+    <span class="say">"कल सुबह 9 बजे दवाई लेने की याद दिलाना"</span>
+  </p>
+</div>
+
+<div class="card howto">
+  <h3>Turn on the floating bubble (Android)</h3>
+  <ol class="steps">
+    <li>Open the menu (☰) and tap <b>Floating bubble</b>.</li>
+    <li>The first time, Android asks you to let KaryaSoochi "display over other apps". Turn it on and come back.</li>
+    <li>Now the mic bubble stays on your screen. Tap it whenever you want to speak a task. Tap <b>Floating bubble</b> again to turn it off.</li>
+  </ol>
+</div>
+
+<div class="card howto">
+  <h3>Plan and prioritise with AI</h3>
+  <ol class="steps">
+    <li>Tap <b>✨ Plan with AI</b> at the top, or open the menu (☰) → <b>Help me prioritise</b>.</li>
+    <li>Type what you want to plan, or describe your situation.</li>
+    <li>Check the suggestions and add the ones you like to your tasks.</li>
+  </ol>
+</div>
+
+<div class="card howto">
+  <h3>Review your day and see your progress</h3>
+  <ol class="steps">
+    <li>At the end of the day, open the menu (☰) → <b>Review my day</b>. Choose what happens to each unfinished task.</li>
+    <li>Open <b>Statistics</b> to see your week, month or year.</li>
+    <li>Open <b>History</b> to see any earlier day.</li>
+  </ol>
+</div>
+
+<div class="card howto">
+  <h3>Change language, theme and pop-ups</h3>
+  <ol class="steps">
+    <li>Open the menu (☰) → <b>Settings</b>.</li>
+    <li>Pick your <b>language</b> and <b>theme</b>, and turn <b>Progress updates</b> and the <b>End-of-day review</b> on or off.</li>
+  </ol>
+</div>
+
+<div class="card howto">
+  <h3>Sync between your phone and computer</h3>
+  <ol class="steps">
+    <li>Open the menu (☰) → <b>Account &amp; sync</b>.</li>
+    <li>Create an account with your email and a password, or sign in.</li>
+    <li>Sign in with the same account on your other device. Your tasks stay the same on both.</li>
+  </ol>
+</div>
+
+<h2 id="languages">Languages</h2>
+<div class="langs">
+  <span class="lang">English</span>
+  <span class="lang">हिन्दी <small>Hindi</small></span>
+  <span class="lang">বাংলা <small>Bangla</small></span>
+  <span class="lang">ଓଡ଼ିଆ <small>Odia</small></span>
+  <span class="lang">ગુજરાતી <small>Gujarati</small></span>
+  <span class="lang">తెలుగు <small>Telugu</small></span>
+  <span class="lang">മലയാളം <small>Malayalam</small></span>
+  <span class="lang">অসমীয়া <small>Assamese</small></span>
+  <span class="lang">ਪੰਜਾਬੀ <small>Punjabi</small></span>
+  <span class="lang">संस्कृतम् <small>Sanskrit</small></span>
+  <span class="lang">தமிழ் <small>Tamil</small></span>
+  <span class="lang">ಕನ್ನಡ <small>Kannada</small></span>
+</div>
+<p class="center muted">Times are always shown with English AM/PM, in every language.</p>
+
+<h2 id="privacy">Your privacy</h2>
+<div class="card">
+  <ul>
+    <li>Your tasks are saved <b>on your device</b>. They go online only if you make an account to sync them.</li>
+    <li>Voice and AI features send what you say or type to <b>Sarvam AI</b>, an Indian AI company, only so it can be understood. The app doesn't keep your recordings.</li>
+    <li>No ads. We never sell your data.</li>
+    <li>You can delete your account and everything saved online at any time.</li>
+  </ul>
+  <p class="center"><a class="button" href="privacy.html">Read the full privacy policy</a></p>
+</div>
+
+<h2 id="contact">Contact</h2>
+<div class="card center">
+  <p>Questions, ideas or problems? We'd love to hear from you.</p>
+  <p><a href="mailto:KaryaSoochi@gmail.com"><b>KaryaSoochi@gmail.com</b></a></p>
+  <p class="muted">To delete your account without the app, see <a href="privacy.html#delete-account">Delete your account</a>.</p>
+</div>
+
+</main>
+
+<footer>
+  KaryaSoochi · Made in India 🇮🇳 · <a href="privacy.html">Privacy policy</a>
+</footer>
+
+</body>
+</html>
